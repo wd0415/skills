@@ -1,71 +1,25 @@
 # Claude Code Skills
 
-Personal skill library for Claude Code (and compatible CLIs). Each skill encodes a reusable technique or scaffolding workflow.
+我的 Claude Code skill 仓库。
 
-## Skills
+## 当前 skill
 
-| Skill | Description |
+| Skill | 简介 |
 |---|---|
-| [scaffolding-expo-rn-app](./skills/scaffolding-expo-rn-app/SKILL.md) | Scaffold a new Expo + React Native + TypeScript + NativeWind + Zustand app with `local-first` or `backend-api` data layer. |
+| [scaffolding-expo-rn-app](./skills/scaffolding-expo-rn-app/SKILL.md) | 快速搭建一个 Expo + React Native + TypeScript + NativeWind + Zustand 项目骨架，支持 `local-first`（expo-sqlite）和 `backend-api`（apiFetch）两种数据层模式。 |
 
-## Install
-
-Pick one method.
-
-### A. Personal install (recommended)
-
-Symlink each skill into your user-wide skill directory:
+## 安装
 
 ```bash
-mkdir -p ~/.claude/skills
-ln -s "$(pwd)/skills/scaffolding-expo-rn-app" ~/.claude/skills/scaffolding-expo-rn-app
+# 查看所有可用 skill
+npx skills add https://github.com/wd0415/skills.git --list
+
+# 安装单个 skill（全局 + 跳过确认）
+npx skills add https://github.com/wd0415/skills.git --skill scaffolding-expo-rn-app -g -y
+
+# 安装多个 skill
+npx skills add https://github.com/wd0415/skills.git --skill scaffolding-expo-rn-app --skill <other-skill> -g -y
+
+# 安装全部 skill
+npx skills add https://github.com/wd0415/skills.git --all -g
 ```
-
-Claude Code picks it up at session start.
-
-### B. Per-project install
-
-Symlink (or copy) into the consuming repo:
-
-```bash
-mkdir -p <your-repo>/.claude/skills
-ln -s "$(pwd)/skills/scaffolding-expo-rn-app" <your-repo>/.claude/skills/scaffolding-expo-rn-app
-```
-
-### C. Direct invocation (no install)
-
-The scaffold script is self-contained — you can run it without installing the skill:
-
-```bash
-node /path/to/this/repo/skills/scaffolding-expo-rn-app/scaffold.mjs \
-    --name my-app --mode local-first
-```
-
-## Dev workflow
-
-Run all install/CLI tests:
-
-```bash
-node --test skills/*/test/*.test.mjs
-```
-
-Requires Node 18+. No npm deps for the skill itself; scaffold.mjs uses only Node built-ins. The scaffolded app's `npm install` is a separate step run inside the generated project.
-
-## Adding a new skill
-
-```
-skills/<skill-name>/
-├── SKILL.md           # frontmatter (name + description) + body
-├── <main-script>.mjs  # optional, if the skill ships a script
-├── test/              # node --test based tests for install/CLI surface
-└── docs/              # long-form notes (optional)
-```
-
-Frontmatter rules (per the [Anthropic Skill spec](https://agentskills.io/specification)):
-
-- Two required fields: `name` (kebab-case letters/digits/hyphens only) and `description` (start with "Use when ...").
-- Total frontmatter ≤ 1024 characters.
-
-## License
-
-Private. All rights reserved.
