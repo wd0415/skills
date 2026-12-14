@@ -1,0 +1,4 @@
+interface:
+  display_name: "后台管理系统设计指南"
+  short_description: "从运营人员的实际任务出发，设计后台页面、评审原型并编写验收步骤"
+  default_prompt: "请使用 $admin-design-guide 从运营人员的角度评审这份后台需求或截图，给出优先改进项和可执行的验收步骤。"
